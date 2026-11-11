@@ -1255,7 +1255,7 @@ text_max_length=%ld)",
 			    goto failed;
 		    } else {
 			error_code = hook->function(book, appendix, container,
-			    EB_HOOK_NARROW_JISX0208, 0, argv);
+			    EB_HOOK_NARROW_JISX0208, argc, argv);
 			if (error_code != EB_SUCCESS)
 			    goto failed;
 		    }
@@ -1294,7 +1294,7 @@ text_max_length=%ld)",
 			goto failed;
 		} else {
 		    error_code = hook->function(book, appendix, container,
-			EB_HOOK_GB2312, 0, argv);
+			EB_HOOK_GB2312, argc, argv);
 		    if (error_code != EB_SUCCESS)
 			goto failed;
 		}
@@ -1435,7 +1435,7 @@ eb_write_text_byte2(book, byte1, byte2)
     if (book->text_context.unprocessed != NULL
 	|| book->text_context.out_rest_length < 2) {
 	*(unsigned char *)stream = byte1;
-	*(unsigned char *)(stream + 1) = byte1;
+	*(unsigned char *)(stream + 1) = byte2;
 	error_code = eb_write_text(book, stream, 2);
 	if (error_code != EB_SUCCESS)
 	    goto failed;
